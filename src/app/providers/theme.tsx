@@ -1,21 +1,19 @@
-import { ThemeProvider as MuiThemeProvider } from '@emotion/react'
-import { createTheme } from '@mui/material'
-import { grey } from '@mui/material/colors'
+import { ThemeProvider as MuiThemeProvider, createTheme } from '@mui/material'
 import { PropsWithChildren } from 'react'
 
-const lightTheme = createTheme({
-  palette: {
-    mode: 'light',
-    background: {
-      default: grey[50]
-    }
-  },
+import { ThemeModeProvider } from '@shared/theme'
+
+// Colors live in CSS variables (app/styles/global.css); MUI only inherits the font
+const muiTheme = createTheme({
   typography: {
-    fontFamily: ["Roboto Mono", "monospace"].join(',')
+    fontFamily: 'inherit',
   },
 })
-// const darkTheme = createTheme({ palette: { mode: 'dark' } })
 
 export function ThemeProvider({ children }: PropsWithChildren) {
-  return <MuiThemeProvider children={children} theme={lightTheme} />
+  return (
+    <ThemeModeProvider>
+      <MuiThemeProvider theme={muiTheme}>{children}</MuiThemeProvider>
+    </ThemeModeProvider>
+  )
 }

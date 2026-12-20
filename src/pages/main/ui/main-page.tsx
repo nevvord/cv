@@ -1,22 +1,29 @@
-import { Typography } from "@mui/material";
-import { AboutMe, ExperienceList, ForwardLinks, ProjectsBlock, SkillsBlock, TYBlock } from "./components";
-
-
+import {
+  AIBlock,
+  ContactBlock,
+  ExperienceList,
+  HeroBlock,
+  ProjectsBlock,
+  SiteHeader,
+  StackBlock,
+  StatsBlock,
+} from './components'
+import styles from './main-page.module.css'
 
 export function MainPage() {
   return (
-    <>
-      <Typography variant="h6">
-        Vitalii Lazutchenko | Senior Full-Stack Engineer / Team Lead
-      </Typography>
+    <div className={styles.page}>
+      <SiteHeader />
 
-      <ForwardLinks />
-      <AboutMe />
-      <SkillsBlock sx={{ mt: 4 }} />
-      <ExperienceList sx={{ mt: 4 }} />
-      <ProjectsBlock sx={{ mt: 4 }} />
-      <TYBlock sx={{ mt: 4 }} />
-
-    </>
+      <main className={styles.main}>
+        <HeroBlock />
+        <StatsBlock />
+        <AIBlock />
+        <ExperienceList />
+        <StackBlock />
+        <ProjectsBlock />
+        <ContactBlock />
+      </main>
+    </div>
   )
 }

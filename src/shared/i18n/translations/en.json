@@ -1,5 +1,8 @@
 {
   "pages": {
+    "ai": {
+      "title": "AI-native development"
+    },
     "experience": {
       "title": "Experience"
     },
