@@ -118,7 +118,7 @@ export function ExperienceList({ sx }: IExperienceListProps) {
       <Box>
         {experienceList.map((element, index) => (
           <Box key={index + element.label} mt={2}>
-            <Stack direction='row' sx={{ p: 1 }}>
+            <Stack direction='row' sx={{ p: 1, flexWrap: 'wrap' }}>
               <ArrowRightAlt />
 
               <Typography sx={{ pl: 2 }}>

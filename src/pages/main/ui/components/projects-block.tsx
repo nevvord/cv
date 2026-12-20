@@ -34,7 +34,7 @@ export function ProjectsBlock({ sx }: IProjectsBlockProps) {
       <Box>
         {projectList.map((element) => (
           <Box key={element.label} mt={2}>
-            <Stack direction='row' sx={{ p: 1 }}>
+            <Stack direction='row' sx={{ p: 1, flexWrap: 'wrap' }}>
               <ArrowRightAlt />
 
               <Box ml={2}>

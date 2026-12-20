@@ -29,6 +29,10 @@ export function ForwardLinks() {
         "href": "https://github.com/nevvord"
       },
       {
+        "label": "linkedin",
+        "href": "https://www.linkedin.com/in/nevvord/"
+      },
+      {
         "label": "telegram",
         "href": "https://t.me/nevvord"
       }

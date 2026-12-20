@@ -15,6 +15,10 @@ const myInfo = [
     "href": "https://github.com/nevvord"
   },
   {
+    "label": "linkedin",
+    "href": "https://www.linkedin.com/in/nevvord/"
+  },
+  {
     "label": "telegram",
     "href": "https://t.me/nevvord"
   }
@@ -105,7 +109,7 @@ export function TYBlock({ sx }: ITYBlockProps) {
               href={item.href}
               target="_blank"
             >
-              {item.href}
+              {item.href.replace('mailto:', '')}
             </Typography>
           </Stack>
         ))}
