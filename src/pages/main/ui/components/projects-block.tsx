@@ -1,10 +1,7 @@
-import { ArrowRightAlt } from "@mui/icons-material";
-import { Box, Link, Stack, SxProps, Typography } from "@mui/material";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from 'react-i18next'
 
-interface IProjectsBlockProps {
-  sx?: SxProps
-}
+import styles from '../main-page.module.css'
+import { SectionTitle } from './section-title'
 
 interface IProjectItem {
   label: string;
@@ -12,60 +9,49 @@ interface IProjectItem {
   status: string;
   role: string;
   description: string;
+  tags: string[];
 }
 
 const projectList: IProjectItem[] = [
   {
     label: 'LessonGo',
     link: 'https://lessongo.org/',
-    status: 'Beta',
+    status: 'beta',
     role: 'Founder / Solo Full-Stack Developer',
     description: 'All-in-one SaaS for schools and tutors: manage students, classes, lessons, grades and the entire school in one place. Designed and built solo, from architecture to deployment, using Next.js, React, TypeScript, NestJS and PostgreSQL.',
+    tags: ['nextjs', 'react', 'typescript', 'nestjs', 'postgresql'],
   },
 ];
 
-export function ProjectsBlock({ sx }: IProjectsBlockProps) {
+export function ProjectsBlock() {
   const { t } = useTranslation('pages')
 
   return (
-    <Box sx={sx}>
-      <Typography sx={{ borderBottom: '1px solid' }} variant="h5">{t('projects.title')}</Typography>
+    <section id="projects" className={styles.section}>
+      <SectionTitle command="ls ~/side-projects" title={t('projects.title')} />
 
-      <Box>
-        {projectList.map((element) => (
-          <Box key={element.label} mt={2}>
-            <Stack direction='row' sx={{ p: 1, flexWrap: 'wrap' }}>
-              <ArrowRightAlt />
+      {projectList.map((project) => (
+        <div key={project.label} className={styles.panel} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div className={styles.projectHead}>
+            {project.link ? (
+              <a className={styles.company} href={project.link} target="_blank" rel="noreferrer">{project.label}</a>
+            ) : (
+              <span className={styles.company}>{project.label}</span>
+            )}
 
-              <Box ml={2}>
-                {element.link ? (
-                  <Link href={element.link}>
-                    {element.label}
-                  </Link>
-                ) : (
-                  <Typography>
-                    {element.label}
-                  </Typography>
-                )}
-              </Box>
+            <span className={styles.headBadge}>{project.status}</span>
+          </div>
 
-              <Typography>,</Typography>
+          <div className={styles.acc}>{project.role}</div>
+          <p className={styles.description}>{project.description}</p>
 
-              <Typography sx={{ pl: 2 }}>
-                {element.role}
-              </Typography>
-
-              <Typography>,</Typography>
-
-              <Typography sx={{ pl: 2 }}>
-                {element.status}
-              </Typography>
-            </Stack>
-
-            <Typography variant="body2">{element.description}</Typography>
-          </Box>
-        ))}
-      </Box>
-    </Box>
+          <ul className={`${styles.tags} screen-only`} aria-label="Tags">
+            {project.tags.map((tag) => (
+              <li key={tag}>#{tag}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   )
 }

@@ -5,13 +5,26 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vitalii Lazutchenko CV</title>
+  <title>Vitalii Lazutchenko — Senior Full-Stack Engineer / Team Lead</title>
   <meta name="description"
     content="Vitalii Lazutchenko: Senior Full-Stack Engineer / Team Lead. React, Node.js, AWS, AI-native development." />
 
+  <!-- Apply the saved or OS theme before first paint to avoid a flash; key matches shared/theme -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('cv-theme');
+        var mode = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = mode;
+      } catch (e) { /* fall back to the CSS media query */ }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap"
     rel="stylesheet">
 </head>
 
